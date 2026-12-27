@@ -1,5 +1,7 @@
 package ru.school;
 
+import java.util.*;
+
 public class Task7 {
     /*
     Задача №7. Нормализовать список строк
@@ -17,4 +19,42 @@ public class Task7 {
             "SQL"
     );
     */
+
+    public static void main(String[] args) {
+        List<String> technologies = List.of(
+                " Java ",
+                "PYTHON",
+                "JavaScript",
+                "java",
+                " Python ",
+                "",
+                "   ",
+                "SQL"
+        );
+
+        // Обычное решение
+
+        Set<String> normalizedList = new LinkedHashSet<>();
+
+        for (String technology : technologies) {
+            String normalizedTechnology = technology.trim().toLowerCase();
+
+            if (!normalizedTechnology.isEmpty()) {
+                normalizedList.add(normalizedTechnology);
+            }
+        }
+
+        List<String> normalizedTechnologies = new ArrayList<>(normalizedList);
+        System.out.println(normalizedTechnologies);
+
+        // Stream API
+        List<String> normalizedTechnologiesByStreamAPI = technologies.stream()
+                .map(String::trim)
+                .map(String::toLowerCase)
+                .filter(t -> !t.isEmpty())
+                .distinct()
+                .toList();
+
+        System.out.println(normalizedTechnologiesByStreamAPI);
+    }
 }
